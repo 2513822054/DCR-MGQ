@@ -1,0 +1,30 @@
+Qwen3.5-0.8B-Base Pseudo-Quantization PPL Results
+seq_len=2048  device=cuda
+==========================================================================================
+Experiment                                                   PPL     Loss     ΔPPL
+------------------------------------------------------- -------- -------- --------
+Baseline (BF16)                                            10.75   2.3750    +0.00
+W-INT8 (per-tensor, min-max)                               10.92   2.3906    +0.17
+W-MXFP8                                                    10.75   2.3750    +0.00
+W-INT4 (per-tensor, min-max)                            10069282.39  16.1250 +10069271.64
+W-INT4 (per-tensor, min-KL)                              1498.92   7.3125 +1488.17
+W-INT4 (per-tensor, ACIQ)                                  25.79   3.2500   +15.04
+W-INT4 (per-tensor, percentile)                            42.52   3.7500   +31.77
+W-INT4 (per-channel, min-max)                              15.16   2.7188    +4.41
+W-INT4 (per-channel, min-KL)                               15.16   2.7188    +4.41
+W-INT4 (per-channel, ACIQ)                                 15.16   2.7188    +4.41
+W-INT4 (per-channel, percentile)                           15.16   2.7188    +4.41
+W-INT4 (per-tensor, DCR)                                252079.55  12.4375 +252068.80
+W-INT4 (per-channel, DCR)                                  12.97   2.5625    +2.22
+W-MXFP4                                                    12.18   2.5000    +1.43
+W-NVFP4                                                      nan      nan     +nan
+W-NVFP4_4or6                                                 nan      nan     +nan
+W-NVFP4_BSTO                                                 nan      nan     +nan
+W4A4 NVFP4                                                   nan      nan     +nan
+W4A4 NVFP4 4or6                                              nan      nan     +nan
+W4A4 NVFP4 BSTO                                              nan      nan     +nan
+W8A8-INT (per-tensor, min-max)                             15.16   2.7188    +4.41
+W4A8: W-NVFP4, A-FP8_E4M3                                    nan      nan     +nan
+W-NVFP4 (MLP only: gate/up/down_proj)                      11.44   2.4375    +0.69
+W-NVFP4 (Attn only: qkv/o_proj)                            11.62   2.4531    +0.87
+==========================================================================================
